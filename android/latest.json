@@ -5,8 +5,8 @@
   "versionCode": 17,
   "versionName": "0.1.1",
   "apkUrl": "https://imyounge.github.io/inkstack-android-releases/android/inkstack.apk",
-  "sha256": "78cbaf3a052bc1a8b236b3b016f2372c146404f58567d5c55a4837ba92358f7f",
+  "sha256": "25ea19d3ffeafc3e1562c2f4be1b2a96a2c96032bfe34a9af92bd19d323df932",
   "size": 8857946,
   "notes": "墨栈 InkStack v0.1.1 (versionCode 17)\n\nUpdate feed moved to the public read-only release repository: manifests and APKs are now served from https://imyounge.github.io/inkstack-android-releases/ (android/latest.json, android/inkstack.apk; Nightly under android/nightly/*). Builds up to 0.1.0 still point at the old URL and need one manual update from the new APK link.\n\nChanged: release / nightly workflows publish to the public release repository's gh-pages branch — stable releases only update the stable part (docs + android/latest.json + android/inkstack.apk), Nightly only updates android/nightly/*, so the two channels no longer overwrite each other.\n\nFixed: shelf compact top bar is now an overlay (no longer pushes the list) with hysteresis; reader first tap dismisses visible overlays only (no page turn / zoom / link follow).",
-  "updatedAt": "2026-12-18T23:36:28Z"
+  "updatedAt": "2026-12-18T23:50:02Z"
 }
