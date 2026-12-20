@@ -3,12 +3,12 @@
   "name": "墨栈 InkStack Nightly",
   "package": "io.github.imyounge.kavitabooks",
   "channel": "nightly",
-  "versionCode": 508303,
+  "versionCode": 508326,
   "versionName": "0.1.1-nightly.20261220",
   "apkUrl": "https://imyounge.github.io/inkstack-android-releases/android/nightly/inkstack-nightly.apk",
-  "sha256": "d6e6c1095f93900b04fc91ddd601c6310598ae1959e0812ed5edf162c755752d",
-  "size": 8976442,
-  "notes": "Nightly build 0.1.1-nightly.20261220 · main@86e2a6b · 自动构建，可能不稳定；切回稳定不会降级，会继续保留当前 Nightly 版本，直到下一个稳定版发布；想立刻回到当前稳定版只能卸载重装并清空本机数据。",
-  "commit": "86e2a6bdc45b8ccabf24362b0c5f1b3ffd786f2a",
-  "updatedAt": "2026-12-19T23:52:00Z"
+  "sha256": "d297a4a698ecbb43c5eb07e36f84e99b9a137f00d59976cdbec5e99a2b61344e",
+  "size": 8979946,
+  "notes": "Nightly build 0.1.1-nightly.20261220 · main@96f9947 · 自动构建，可能不稳定；切回稳定不会降级，会继续保留当前 Nightly 版本，直到下一个稳定版发布；想立刻回到当前稳定版只能卸载重装并清空本机数据。",
+  "commit": "96f994717fcaa0cead78210575d62ee2d5bf8c7b",
+  "updatedAt": "2026-12-20T00:32:48Z"
 }
