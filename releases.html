@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨栈 InkStack 更新记录（Android）</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC",sans-serif;max-width:820px;margin:32px auto;padding:0 20px;line-height:1.7;color:#1f2328;background:#fff}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.card{background:#161b22;border-color:#30363d!important}a{color:#58a6ff!important}code{background:#21262d!important}}
+.card{border:1px solid #d0d7de;border-radius:12px;padding:18px 22px;margin:16px 0;background:#f6f8fa}
+h1{font-size:24px;margin-bottom:6px}h2{font-size:19px;margin:0 0 10px}a{color:#0969da;text-decoration:none}
+.meta{font-size:13px;color:#656d76;font-weight:normal;margin-left:8px}.notes{margin:0;padding-left:22px}.notes li{margin:6px 0}.btn{display:inline-block;padding:8px 16px;border-radius:8px;background:#1f6feb;color:#fff!important}.sha{font-size:12px;word-break:break-all;color:#656d76}
+code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<p><a href="./">← 返回下载首页 / Back to download</a></p>
+<h1>墨栈 InkStack for Android 更新记录</h1>
+<p>用户可读更新摘要（整理说明优先，未整理版本取自 CHANGELOG）。<br>Release notes from curated summaries or CHANGELOG.</p>
+<p>下载最新稳定版：<a href="android/inkstack.apk">inkstack.apk</a>（安装包与更新源为同一文件）。</p>
+<section class="card"><h2>v0.1.1 <span class="meta">2026-12-19 · versionCode 17</span></h2>
+<ul class="notes"><li>更新源迁移至公开的 inkstack-android-releases 分发站，后续可通过应用内更新获取新版本</li><li>保留 Kavita、OPDS 1.2、WebDAV 三书源与进度跟随/标准 kosync/仅本地三种进度源选择</li><li>修复连接向导、导入与阅读进度同步中的已知问题</li></ul>
+<p class="sha">SHA-256：<code>25ea19d3ffeafc3e1562c2f4be1b2a96a2c96032bfe34a9af92bd19d323df932</code></p><p><a class="btn" href="android/inkstack.apk">下载当前稳定版 APK</a></p></section>
+<section class="card"><h2>v0.1.0 <span class="meta">2026-12-18</span></h2>
+<ul class="notes"><li>墨栈 InkStack 独立版本线首版（从 Kavita Books 的 1.x 版本线重置为 0.x，包名与历史数据保留）</li><li>支持 Kavita、通用 OPDS 1.2、WebDAV 书源与 EPUB / PDF / CBZ / MOBI / AZW3 阅读</li><li>支持 WebDAV 云同步导入与将本地书籍导入 Kavita 书库（可选）</li></ul>
+</section>
+<section class="card"><h2>v1.3.2 <span class="meta">2026-12-18</span></h2>
+<ul class="notes"><li>The Contents button no longer does nothing on PDFs, CBZ comics and EPUBs without bookmarks: the TOC drawer still opens and shows the empty-state message “No table of contents available” (reuses the existing bilingual <code>toc_empty</code> key; no new resource keys).</li><li>Version 1.3.2 (versionCode 15).</li></ul>
+</section>
+<section class="card"><h2>v1.3.1 <span class="meta">2026-12-18</span></h2>
+<ul class="notes"><li>UI now follows the system language: Chinese on Chinese systems, English otherwise. Visible copy across screens, dialogs, toasts, error messages and settings is externalized as bilingual resources; reader UI copy is injected from a built-in zh/en dictionary. Technical identifiers (package name, sync folder constant, backend preset name, manifest <code>app</code> field) are unchanged.</li><li>Brand app icon replaced: three stacked warm-paper-white books with a vermilion seal on a dark ink-blue background; the monochrome themed icon layer is retained.</li><li>Default bookshelf name is localized on first creation only: 我的书架 in Chinese, <code>My Bookshelf</code> otherwise; an existing saved name is kept as-is.</li><li>Home section order adjustable: default order is Continue reading → libraries → local imports; move up/down in settings and reset to default; the order is persisted as a JSON array with tolerance for legacy or unknown entries.</li><li>“Show local imports on home” toggle (on by default): the local import section appears on the home screen only when enabled and local books exist; the library filter and local download entries remain.</li><li>Duplicate plus sign on the local import button: the icon carries the plus, button copy reads “导入 / Import” only; the empty-state hint no longer repeats it.</li><li>Version 1.3.1 (versionCode 14).</li></ul>
+</section>
+<section class="card"><h2>v1.3.0 <span class="meta">2026-12-18</span></h2>
+<ul class="notes"><li>Display name changed to 墨栈 InkStack; technical identifiers (application ID, sync folder constant, backend preset name) are unchanged, so existing installs keep working.</li><li>Version 1.3.0 (versionCode 13).</li><li>Release APK and direct download renamed from <code>kavitabooks-*.apk</code> to <code>inkstack-*.apk</code>; the update manifest keeps the <code>app: KavitaBooks</code> technical field so existing installs keep updating.</li><li>Local book import (FR-21): pick EPUB / PDF / CBZ files through the system picker or share intent; extension plus magic-number/structure validation, with Chinese-language rejection reasons for damaged or unrecognized files. Imported local books appear in their own shelf section and can be opened, retried for upload or re-imported, removed, or deleted together with their cloud copy.</li><li>WebDAV cloud sync folder v1 (FR-21): book files and a same-name metadata JSON are stored under the sync directory keyed by KOReader partialMD5; tombstone (remove on this device), restore and cloud-delete round-trip; local paths and reading progress are never uploaded.</li><li>Five-state cloud status icons: local only / pending upload / uploading / synced / sync failed, drawn as vector assets with a legend.</li><li>Optional “import to server library” (off by default, text-only libraries): writes into the library directory over WebDAV and triggers a server-side scan; series de-duplication is idempotent, existence is checked with PROPFIND, and the result is verified by re-reading. Removing a book in the app never deletes files on the server.</li><li>Volume-key page turning (FR-22): off by default; volume keys are not intercepted while a dialog or drawer is open and system volume is untouched.</li><li>Reader improvements (FR-23): Material loading indicator, five-state sync cloud badge, left-aligned top bar with TOC/format buttons, fullscreen reading toggle, and eight reading themes.</li><li>Redirect same-origin guard on non-WebDAV clients and the download path: automatic redirects are disabled, at most five manual hops are followed, and only same-origin or same-host http→https upgrades are followed; cross-host redirects are rejected and Authorization / API-key / auth headers are stripped, so a URL-carried key is not leaked on cross-host redirects.</li><li>Local import has a declared-size pre-check plus a 250 MB streaming cumulative threshold; over-limit imports abort and clean up the temporary file. Archive entry count, decompressed total size and compression-ratio limits guard against zip bombs.</li><li>Response body limits: OPDS feed 16 MB, REST/kosync JSON 8 MB; OPDS XML rejects DOCTYPE and caps nesting depth; library/series IDs are validated as numeric and query strings are encoded.</li></ul>
+</section>
+<section class="card"><h2>v1.2.8 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>Custom shelf name: Settings → Shelf &amp; reading → Shelf name. Defaults to 我的书架, trims input, falls back to the default when empty and limits to 48 UTF-8 bytes; updates the shelf title, reading-stats title and settings entry immediately.</li><li>Local reading statistics: today&#x27;s reading time (idle gaps over 5 minutes excluded), reading streak, Monday–Sunday check-in and a finished-this-year cover wall (3 columns on phones, 5 on tablets). Daily and yearly reading goals are optional and unset by default; when unset, no progress bar, goal text or <code>N/M</code> is shown. Statistics can be cleared independently of goals.</li><li>Reading flow: open failure or a 30-second timeout shows a toast and returns to the shelf; exiting a book can restore the previous page/position (toggle, saved per process); end-of-volume card offers “Read next chapter / Exit” in series order, auto-downloading the next chapter when needed; persisted reading sessions only keep whitelisted metadata (no download URLs, covers or API keys).</li><li>Tablet layout: left navigation rail at ≥600dp width, 760dp max-width settings and statistics pages, 480dp max-width shelf overview card, adaptive library grid.</li><li>Reader columns: Auto / Single / Double setting. Double mode uses epub.js spread for EPUB and side-by-side pages for PDF/CBZ (page label <code>1-2 / N</code>); re-evaluates on rotation or window resize while keeping the reading position. Comics (webtoon) and scrolled EPUB stay single-column.</li><li>Responsive input dialogs: shelf-name and goal editors stay fully usable above the keyboard on small phones and tablet landscape.</li><li>Version 1.2.8 (versionCode 12).</li><li>Week check-in row is max-width constrained and centered on large screens; long shelf names ellipsize instead of wrapping or breaking layouts.</li><li>Layout and keyboard issues for shelf name, reading goals, overview card, statistics page and dialogs across phone and tablet, portrait and landscape.</li></ul>
+</section>
+<section class="card"><h2>v1.2.7 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>In-app update check: Settings → App update with manual check, launch-time auto-check toggle, last-check time, download progress, APK size and SHA-256 verification, then hand-off to the system installer.</li><li>Local downloads manager: Settings → Local storage → Downloaded books → Manage, with series grouping, format/size/progress display, open, long-press/multi-select, single/batch delete, clear all, orphan-file detection and empty state.</li><li>GitHub Actions release workflow triggered by <code>v*</code> tags: unit tests, signed release build, GitHub Release with APK asset, and GitHub Pages deployment of the update manifest and APK.</li><li>Public snapshot uses application ID <code>io.github.imyounge.kavitabooks</code>; installations of older builds with a different application ID cannot upgrade in place.</li><li>In-app update feed moved to GitHub Pages (<code>android/latest.json</code>, same-origin <code>android/kavitabooks.apk</code>); <code>UpdateChecker</code> keeps the same host restriction and validation rules, with updated unit tests.</li><li>Release signing is read only from environment variables / GitHub Actions Secrets; release builds fail explicitly when secrets are missing.</li><li>Personal and infrastructure-specific configuration, scripts, samples and documentation from the public snapshot.</li></ul>
+</section>
+<section class="card"><h2>v1.2.6 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>Continuous scroll mode can now load the previous chapter when scrolling up from the top of a chapter.</li><li>Placeholder sections no longer jump when reloading (scroll anchoring disabled during swap).</li><li>Hardened reader cleanup, async tokens and layout-ready fallbacks.</li></ul>
+</section>
+<section class="card"><h2>v1.2.5 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>Unified EPUB layout between paged and scroll modes.</li><li>Fixed reader getting stuck and corrected cross-chapter back-navigation landing positions.</li><li>Added continuous vertical reading for long-image PDF/CBZ comics.</li></ul>
+</section>
+<section class="card"><h2>v1.2.4 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>End-of-volume card with optional auto-next-volume toggle.</li><li>Smart sorting with recently added / recently read options; default prioritizes downloaded and recently read series.</li><li>Removed the unneeded cancel button from the library sheet and the cover info badge.</li></ul>
+</section>
+<section class="card"><h2>v1.2.3 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>Long-press drag to reorder libraries, persisted locally.</li><li>Continuous vertical scroll for long-image comics.</li><li>Bypass EPUB non-linear cover sections that blocked page turns.</li><li>Unified safe-area margins in the reader.</li></ul>
+</section>
+<section class="card"><h2>v1.2.2 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>Cloud download badges (outline cloud for not downloaded, cloud + check for downloaded) and reading progress on covers/lists.</li><li>Kosync auto-sync no longer flickers status text; manual sync shows progress toast.</li><li>Reader top margin tightened, page-turn gestures and animations hardened.</li><li>Download concurrency, atomic local writes and sync state stability improvements.</li></ul>
+</section>
+<section class="card"><h2>v1.2.1 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>UI/interaction polish and regression fixes across shelf, library, series and settings.</li><li>Release logging and audit hardening.</li></ul>
+</section>
+<section class="card"><h2>v1.2.0 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>Bottom navigation tabs, shelf library rows, library sort/list view and multi-select bottom bar.</li><li>Optional Kavita REST API for server-side library sorting, with OPDS/local fallback.</li></ul>
+</section>
+<section class="card"><h2>v1.1.1 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>Configurable download directory.</li><li>Android Keystore AES-GCM encryption for the stored Auth Key, masked key inputs and sync help.</li></ul>
+</section>
+<section class="card"><h2>v1.0.0 <span class="meta">2026-12-17</span></h2>
+<ul class="notes"><li>Initial KavitaBooks Android prototype: OPDS browsing, EPUB/PDF/CBZ reader, downloads and kosync progress sync.</li></ul>
+</section>
+<p style="font-size:12px;color:#656d76">注：已安装旧版本的用户请核对 README 中的手动迁移说明；历史版本安装包以最新稳定版覆盖为准。</p>
+</body>
+</html>

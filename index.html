@@ -1,35 +1,144 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>墨栈 InkStack for Android</title>
+  <meta name="description" content="墨栈 InkStack Android 客户端官方下载页：稳定版 APK、Nightly 尝鲜版、更新记录与安装指南。">
+  <title>墨栈 InkStack — Android 客户端下载</title>
   <style>
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #1f2328; }
-    code { background: #f3f4f6; padding: 2px 5px; border-radius: 4px; }
-    a { color: #0969da; }
+    :root { color-scheme: light dark; --bg:#f6f8fb; --card:#ffffff; --fg:#1f2328; --muted:#59636e; --border:#d8dee4; --accent:#1f6feb; --soft:#eef4ff; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --card:#161b22; --fg:#e6edf3; --muted:#9198a1; --border:#30363d; --accent:#58a6ff; --soft:#121d2f; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+    main { max-width:880px; margin:0 auto; padding:40px 20px 56px; }
+    .hero { display:flex; gap:18px; align-items:center; margin-bottom:24px; }
+    .hero img { width:72px; height:72px; border-radius:16px; }
+    h1 { font-size:30px; margin:0 0 4px; letter-spacing:-0.02em; }
+    h2 { font-size:20px; margin:0 0 10px; }
+    h3 { font-size:16px; margin:18px 0 6px; }
+    p { margin:8px 0; }
+    .muted { color:var(--muted); font-size:14px; }
+    .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:14px; margin:14px 0 26px; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:18px; }
+    .tag { display:inline-block; font-size:12px; padding:2px 9px; border-radius:999px; background:var(--soft); color:var(--accent); margin-left:8px; vertical-align:middle; }
+    .ver { font-size:26px; font-weight:700; margin:4px 0; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .btn { display:inline-block; padding:10px 18px; border-radius:9px; font-weight:600; font-size:14px; background:var(--accent); color:#fff !important; }
+    .btn.secondary { background:transparent; color:var(--accent) !important; border:1px solid var(--border); }
+    .btn:hover { text-decoration:none; filter:brightness(0.95); }
+    pre, code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; }
+    code { background:var(--soft); padding:1px 5px; border-radius:5px; }
+    pre { background:var(--soft); border:1px solid var(--border); border-radius:10px; padding:12px 14px; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+    .notes { margin:10px 0 0; padding-left:20px; font-size:14px; color:var(--muted); }
+    .notes li { margin:4px 0; }
+    .warn { border-left:3px solid #d29922; padding-left:12px; color:var(--muted); font-size:14px; margin:12px 0; }
+    footer { margin-top:26px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--border); padding-top:16px; }
   </style>
 </head>
 <body>
-  <h1>墨栈 InkStack for Android</h1>
-  <p>An open-source Android client for <a href="https://www.kavitareader.com/">Kavita</a>.</p>
-  <ul>
-    <li><a href="https://github.com/imyounge/inkstack-android-releases">Distribution repository (binaries and update manifests only; no source code)</a></li>
-    <li><a href="android/latest.json">In-app update manifest</a></li>
-    <li><a href="android/inkstack.apk">Latest signed APK</a> (<span id="apk-version">v0.1.1</span>)</li>
-  </ul>
-  <p>License: AGPL-3.0-or-later.</p>
-  <script>
-    // Read the version from the in-app manifest; fall back to v0.1.1 if it cannot be fetched.
-    (function () {
-      var el = document.getElementById('apk-version');
-      fetch('android/latest.json')
-        .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error('manifest unavailable')); })
-        .then(function (m) {
-          if (m && m.versionName) el.textContent = 'v' + m.versionName;
-        })
-        .catch(function () { el.textContent = 'v0.1.1'; });
-    })();
-  </script>
+<main>
+  <h1>墨栈 InkStack</h1>
+  <p><strong>Android 客户端官方下载</strong> · 面向自建书库的 Android 阅读器，支持 Kavita、通用 OPDS 1.2 与 WebDAV 书源，阅读进度可通过 kosync 或 WebDAV 进度文件与 KOReader 互通。支持手机、平板、折叠屏与墨水屏模式。</p>
+  <nav class="nav">
+    <a href="releases.html">公开更新记录</a>
+    <a href="android/latest.json">稳定版更新清单 JSON</a>
+    <a href="android/nightly/latest.json">Nightly 更新清单 JSON</a>
+    <a href="android/README.md">清单与通道说明文档</a>
+    <a href="https://github.com/imyounge/inkstack-android-releases">分发仓 GitHub</a>
+  </nav>
+
+  <div class="grid">
+    <section class="card">
+      <h2>稳定版 Stable <span class="tag">推荐</span></h2>
+      <div class="ver" id="stable-ver">v0.1.1</div>
+      <p class="muted" id="stable-date">正式版更新，适合日常使用</p>
+      <div class="btn-row">
+        <a class="btn" href="android/inkstack.apk">下载稳定版 APK</a>
+        <a class="btn secondary" href="releases.html">查看更新记录</a>
+      </div>
+      <p class="muted" style="margin-top:12px">APK 文件固定名 <code>inkstack.apk</code> · 大小：<span id="stable-size">8.9 MB</span> · versionCode：<span id="stable-code">17</span></p>
+      <details>
+        <summary class="muted">查看 APK SHA-256 校验值</summary>
+        <pre id="stable-sha">25ea19d3ffeafc3e1562c2f4be1b2a96a2c96032bfe34a9af92bd19d323df932</pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Nightly 尝鲜版 <span class="tag">每日构建</span></h2>
+      <div class="ver" id="nightly-ver">0.1.1-nightly</div>
+      <p class="muted" id="nightly-date">跟随 main 分支定时或手动构建</p>
+      <ul class="notes" id="nightly-notes"></ul>
+      <div class="btn-row">
+        <a class="btn" href="android/nightly/inkstack-nightly.apk">下载 Nightly APK</a>
+        <a class="btn secondary" href="android/nightly/latest.json">Nightly 清单</a>
+      </div>
+      <p class="warn">Nightly 可能包含未完成改动。切换通道后需经更新弹窗与系统安装器两次确认，不会一次确认就自动装完。</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>安装与覆盖升级</h2>
+    <ol>
+      <li>支持 Android 8.0（API 26）及以上设备；下载上方 <code>inkstack.apk</code>。</li>
+      <li>电脑连接手机并已开启 USB 调试时，可用 adb 直接覆盖安装（同签名、更高 versionCode 时保留应用数据）：
+        <pre>adb install -r inkstack.apk</pre>
+      </li>
+      <li>也可以把 APK 传到手机上点击安装。首次启动按引导添加 Kavita（服务器地址 + Auth Key / API Key）、通用 OPDS 或 WebDAV 书源，保存前会自动测试连接。</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>通道切换与回退说明（重要）</h2>
+    <ul>
+      <li><strong>只提示、不静默安装</strong>：切换通道会立即联网检查一次更新；有新版时弹窗提示，由你确认下载并在系统安装器中确认。</li>
+      <li><strong>单调版本码过渡</strong>：当前线上稳定版 <code>0.1.1</code> 仍是旧 <code>versionCode=17</code>；新规则下后续稳定版使用高于线上 Nightly 的时间 <code>versionCode</code>，发布后 Nightly 可直接提示覆盖升级回稳定版。</li>
+      <li><strong>切回旧版限制</strong>：Android 不允许低 <code>versionCode</code> 覆盖降级。若想立刻装回当前旧稳定版 <code>0.1.1</code>，必须先卸载应用再装旧 APK，会清空本机书源配置、已下载书籍和进度统计，请先备份。</li>
+      <li><strong><code>0.1.0</code> 及更早版本</strong>：旧版仍指向旧更新地址或旧逻辑，收不到更新时，请手动下载稳定版 <code>inkstack.apk</code> 用 <code>adb install -r</code> 覆盖安装一次。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>让 AI 助手帮你安装（公开 Skill）</h2>
+    <p class="muted">下面链接指向公开分发仓的 Skill 文件，AI 助手无需访问私有源码仓即可读取，会自动校验签名与 SHA-256：</p>
+    <pre>请读取并严格按这份安装说明帮我安装 Android 版墨栈 InkStack：
+https://raw.githubusercontent.com/imyounge/inkstack-android-releases/main/skills/install-kavita-books-android/SKILL.md
+请先核对设备架构与签名信息，安装前告诉我将执行的 adb 命令；如需连接我的手机请先征求同意。</pre>
+  </section>
+
+  <footer>
+    <p>许可：AGPL-3.0-or-later · 本页托管在公开分发仓 <code>inkstack-android-releases</code> 的 <code>gh-pages</code> 分支。Android 源码仓目前为私有开发仓，本页只分发正式签名的安装包、更新清单与说明文档。</p>
+    <p>English: InkStack for Android supports Kavita, generic OPDS 1.2 and WebDAV sources with kosync and WebDAV progress sync (Android 8.0+). Download the Stable APK above or install with <code>adb install -r inkstack.apk</code>. Nightly switching requires two user confirmations (update dialog + Android installer). Switching back to the current older Stable requires uninstalling first, which erases local app data. <a href="releases.html">Release history</a> is updated automatically by CI.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  function kb(bytes) { return bytes ? (bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.round(bytes / 1024) + ' KB') : ''; }
+  function fillList(elId, notes) {
+    var el = document.getElementById(elId);
+    if (!el || !notes) return;
+    var lines = String(notes).split('\n').map(function (s) { return s.replace(/^\s*-\s*/, '').trim(); }).filter(Boolean).slice(0, 5);
+    if (!lines.length) return;
+    el.textContent = '';
+    lines.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; el.appendChild(li); });
+  }
+  fetch('android/latest.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    if (!m) return;
+    document.getElementById('stable-ver').textContent = 'v' + (m.versionName || '');
+    if (m.updatedAt) document.getElementById('stable-date').textContent = '更新时间：' + String(m.updatedAt).slice(0, 10);
+    document.getElementById('stable-size').textContent = kb(m.size);
+    document.getElementById('stable-code').textContent = String(m.versionCode || '');
+    if (m.sha256) document.getElementById('stable-sha').textContent = m.sha256;
+  }).catch(function () {});
+  fetch('android/nightly/latest.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    if (!m) return;
+    document.getElementById('nightly-ver').textContent = m.versionName || 'Nightly';
+    if (m.updatedAt) document.getElementById('nightly-date').textContent = '构建时间：' + String(m.updatedAt).slice(0, 16).replace('T', ' ');
+    fillList('nightly-notes', m.notes);
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
