@@ -3,12 +3,12 @@
   "name": "墨栈 InkStack Nightly",
   "package": "io.github.imyounge.kavitabooks",
   "channel": "nightly",
-  "versionCode": 517734,
-  "versionName": "0.1.1-nightly.20261226",
+  "versionCode": 521232,
+  "versionName": "0.1.1-nightly.20261229",
   "apkUrl": "https://imyounge.github.io/inkstack-android-releases/android/nightly/inkstack-nightly.apk",
-  "sha256": "be15765e1cc86ae8d7a814da72a61251c7f8b79ad732f43d6a8ab2c2e34b6236",
-  "size": 9064122,
-  "notes": "墨栈 InkStack Nightly 尝鲜版（0.1.1-nightly.20261226）\n\n近期变更：\n- fix(ci): 修复 Nightly 拼装 Pages 的顺序错误（先写 nightly/latest.json 再复制到 dist）\n- fix(android): 深度审查 Batch 2 跨书源体验统一、边界与卫生收尾\n- fix(android): 深度审查 Batch 1C 首启仅本地使用与设置断开连接\n- fix(android): 深度审查 Batch 1B-5 根主题注入 LocalContentColor 修复深色默认黑字\n- fix(android): 深度审查 Batch 1B-4 深色可读性、导航避让与图标（第 13–18 项）\n- fix(android): 深度审查 Batch 1B-3 UI 功能断路与路由（第 7–12 项）\n- fix(android): 深度审查 Batch 1B-2 阅读器稳定性、同步与离线徽标\n- fix(android): 深度审查 Batch 1B-1 阅读器 P1 与 86e2a6b 收尾\n\n尝鲜版跟随 main 自动构建，可能不稳定。切回稳定通道不会降级；新发布的稳定版同样采用单调递增的时间版本号，当稳定版 versionCode 高于当前 Nightly 时，检查更新会提示安装（需确认下载，不会自动安装）。若想立即装回当前旧稳定版，Android 不允许覆盖降级，需卸载后重装稳定版 APK（会清除本机数据，卸载前请确认进度已同步）。",
-  "commit": "fe36756047eb8752863e4a0e8523f6761a0cee19",
-  "updatedAt": "2026-12-26T13:00:22Z"
+  "sha256": "8ae6806fcae9e5955b57817b2816c3bdbd9efc73337ee4f2d5fa6ed26bf21e58",
+  "size": 9074010,
+  "notes": "墨栈 InkStack Nightly 尝鲜版（0.1.1-nightly.20261229）\n\n近期变更：\n- polish(reader): 优化英文 Aa 面板标签单行防换行\n- feat(reader): Android 端全格式翻页动效升级与智能目录缩略图重构\n- fix(import): SAF 导入补齐 Cursor.moveToFirst() 及日漫守卫单测\n- feat(reader): 日漫模式（右→左 + 封面单页）\n- fix(android): 合并本地待提交退出文案、WebDAV 错误清理与空字节删除弹窗修复\n- fix(ci): 修复 Nightly 拼装 Pages 的顺序错误（先写 nightly/latest.json 再复制到 dist）\n- fix(android): 深度审查 Batch 2 跨书源体验统一、边界与卫生收尾\n- fix(android): 深度审查 Batch 1C 首启仅本地使用与设置断开连接\n\n尝鲜版跟随 main 自动构建，可能不稳定。切回稳定通道不会降级；新发布的稳定版同样采用单调递增的时间版本号，当稳定版 versionCode 高于当前 Nightly 时，检查更新会提示安装（需确认下载，不会自动安装）。若想立即装回当前旧稳定版，Android 不允许覆盖降级，需卸载后重装稳定版 APK（会清除本机数据，卸载前请确认进度已同步）。",
+  "commit": "793c5244255e6e1517ccc29c979bc7731db9b3f8",
+  "updatedAt": "2026-12-28T23:58:26Z"
 }
