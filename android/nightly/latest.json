@@ -3,12 +3,12 @@
   "name": "墨栈 InkStack Nightly",
   "package": "io.github.imyounge.kavitabooks",
   "channel": "nightly",
-  "versionCode": 521300,
-  "versionName": "0.1.1-nightly.20261229",
-  "apkUrl": "https://imyounge.github.io/inkstack-android-releases/android/nightly/inkstack-nightly.apk",
-  "sha256": "fb702284d709b51ca07f5331bbb1b2564adfc790432c15ce7180cc98171de997",
-  "size": 9076866,
-  "notes": "墨栈 InkStack Nightly 尝鲜版（0.1.1-nightly.20261229）\n\n近期变更：\n- feat(reader): 新增仿真纸张翻页动画并修复 PDF/CBZ/EPUB 翻页闪屏\n- polish(reader): 优化英文 Aa 面板标签单行防换行\n- feat(reader): Android 端全格式翻页动效升级与智能目录缩略图重构\n- fix(import): SAF 导入补齐 Cursor.moveToFirst() 及日漫守卫单测\n- feat(reader): 日漫模式（右→左 + 封面单页）\n- fix(android): 合并本地待提交退出文案、WebDAV 错误清理与空字节删除弹窗修复\n- fix(ci): 修复 Nightly 拼装 Pages 的顺序错误（先写 nightly/latest.json 再复制到 dist）\n- fix(android): 深度审查 Batch 2 跨书源体验统一、边界与卫生收尾\n\n尝鲜版跟随 main 自动构建，可能不稳定。切回稳定通道不会降级；新发布的稳定版同样采用单调递增的时间版本号，当稳定版 versionCode 高于当前 Nightly 时，检查更新会提示安装（需确认下载，不会自动安装）。若想立即装回当前旧稳定版，Android 不允许覆盖降级，需卸载后重装稳定版 APK（会清除本机数据，卸载前请确认进度已同步）。",
-  "commit": "95b3c352989b2b4c06624cc25bac166bcd6b5f9d",
-  "updatedAt": "2026-12-29T00:26:21Z"
+  "versionCode": 522416,
+  "versionName": "0.1.1-nightly.20261230",
+  "apkUrl": "https://imyounge.github.io/inkstack-android-releases/android/nightly/inkstack-nightly.apk?v=522416",
+  "sha256": "0bf5869dba047c883b7be184ffcf2337dcf349cf9ae899c54d664fa5d393a610",
+  "size": 9112650,
+  "notes": "墨栈 InkStack Nightly 尝鲜版（0.1.1-nightly.20261230）\n\n近期变更：\n- ci(nightly): trigger Android Nightly on push to main and cache-bust apkUrl\n- feat(stats): add cross-platform WebDAV reading stats sync v1\n- feat(reader): 重做仿真单页翻页（单页折角+双页中缝3D翻页）、防滚动误触菜单并修复EPUB目录顶栏偏移\n- feat(reader): 新增仿真纸张翻页动画并修复 PDF/CBZ/EPUB 翻页闪屏\n- polish(reader): 优化英文 Aa 面板标签单行防换行\n- feat(reader): Android 端全格式翻页动效升级与智能目录缩略图重构\n- fix(import): SAF 导入补齐 Cursor.moveToFirst() 及日漫守卫单测\n- feat(reader): 日漫模式（右→左 + 封面单页）\n\n尝鲜版跟随 main 自动构建，可能不稳定。切回稳定通道不会降级；新发布的稳定版同样采用单调递增的时间版本号，当稳定版 versionCode 高于当前 Nightly 时，检查更新会提示安装（需确认下载，不会自动安装）。若想立即装回当前旧稳定版，Android 不允许覆盖降级，需卸载后重装稳定版 APK（会清除本机数据，卸载前请确认进度已同步）。",
+  "commit": "e48ef1067c386de2b6a7736cf18f6627ce39e27a",
+  "updatedAt": "2026-12-29T19:02:00Z"
 }
